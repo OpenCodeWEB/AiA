@@ -25,7 +25,7 @@ async def test_put_event_mock():
     bridge._use_legacy = False
     bridge._client = mock_client
     bridge._addr = mock_client.addr
-    bridge.base_url = "https://gdbx-do.xup.workers.dev"
+    bridge.base_url = "https://gdbx.xup.workers.dev"
 
     res = await bridge.put_event("learn", {"lesson": "test"})
     assert res["ok"] is True

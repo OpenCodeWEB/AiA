@@ -5,7 +5,7 @@ Replaces gun-relay bridge with GDBx self-sovereign mesh.
 Falls back to legacy GUN_BRIDGE_TOKEN path if GDBX_* env not set.
 
 Env:
-  GDBX_API=https://gdbx-do.xup.workers.dev
+  GDBX_API=https://gdbx.xup.workers.dev
   GDBX_ADDR (auto-derived if not set)
   GDBX_PUB (x.y)
   GDBX_PRIV (b64url raw d)
@@ -47,7 +47,7 @@ class GdbxBridge:
     """Thin AiA → GDBx bridge. One bridge per AiA instance (singleton)."""
 
     def __init__(self, base_url: Optional[str] = None, pair: Optional[dict] = None, pubkey_hex: Optional[str] = None):
-        self.base_url = base_url or os.getenv("GDBX_API", "https://gdbx-do.xup.workers.dev")
+        self.base_url = base_url or os.getenv("GDBX_API", "https://gdbx.xup.workers.dev")
         self._client: Optional[GdbxClient] = None
         self._pair = pair
         self._pubkey_hex = pubkey_hex
